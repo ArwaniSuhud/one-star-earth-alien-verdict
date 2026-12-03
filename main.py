@@ -33,6 +33,8 @@ def validate(text):
         raise ValueError("entry text is empty")
     if text != text.strip():
         raise ValueError("entry text has leading or trailing whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry text must be a single block, no line breaks")
     if len(text) > MAX_CHARS:
         raise ValueError(
             "entry text is %d characters, over the %d limit"
